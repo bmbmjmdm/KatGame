@@ -485,4 +485,10 @@ const games = [
     icon: gameIcon,
     smallText: true,
   },
+  {
+    text: "Sudden Change - Start a scene; every CLAP changes the last sentence a similar one but with different noun/adjective/verb",
+    icon: gameIcon,
+    smallText: true,
+  },
+
 ];
