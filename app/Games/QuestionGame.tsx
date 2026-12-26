@@ -13,8 +13,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 type Card = {
   text: string;
-  icon: JSX.Element;
-  secondIcon?: JSX.Element;
+  icon: React.JSX.Element;
+  secondIcon?: React.JSX.Element;
   smallText?: boolean;
 };
 
@@ -75,6 +75,7 @@ export const QuestionGame: FunctionComponent<{}> = ({}) => {
       setNextQuestion(getCard());
     };
     asyncCall();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

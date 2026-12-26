@@ -1,9 +1,14 @@
 import React, {
-  FunctionComponent,
   useImperativeHandle,
   forwardRef,
 } from "react";
-import { StyleSheet, Animated, ViewStyle, Easing, View, Dimensions, Platform } from "react-native";
+import {
+  StyleSheet,
+  Animated,
+  ViewStyle,
+  Easing,
+  View,
+} from "react-native";
 
 export type CardFlipProps = {
   style?: ViewStyle;
@@ -25,15 +30,15 @@ export type CardFlipRef = {
 };
 
 // This is a component that flips between two children, animating the flip with a slight depth effect
-const CardFlipComponent: FunctionComponent<CardFlipProps> = (
+export const CardFlip = forwardRef<CardFlipRef, CardFlipProps>((
   {
     style = {},
     duration = 750,
     flipZoom = 0,
     flipDirection = "y",
-    onFlip = () => {},
-    onFlipStart = () => {},
-    onFlipEnd = () => {},
+    onFlip,
+    onFlipStart,
+    onFlipEnd,
     children = [],
     expectedWidth,
     expectedHeight,
@@ -210,7 +215,7 @@ const CardFlipComponent: FunctionComponent<CardFlipProps> = (
     </Animated.View>
     </View>
   );
-};
+});
 
 
 const styles = StyleSheet.create({
@@ -218,11 +223,9 @@ const styles = StyleSheet.create({
     flex: 1,
     position: 'absolute',
     left: -1,
-    top: Platform.OS === 'ios' ? -Dimensions.get('window').height / 4 : -1,
+    top: -1,
     right: -1,
     bottom: -1,
   },
 });
 
-// @ts-ignore-next-line
-export const CardFlip = forwardRef(CardFlipComponent);

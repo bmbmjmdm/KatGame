@@ -5,31 +5,22 @@ import {
   ViewStyle,
   Animated,
 } from 'react-native';
-import React, {
-  FunctionComponent,
-  ReactElement,
-  useCallback,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-} from 'react';
+import React, {FunctionComponent, ReactElement, useEffect, useRef} from 'react';
 import {Flex} from './Layout';
 import {StyledText} from './Text';
 import {Typewriter} from './TypeWriter';
 import {AnimatedPiece, AnimatedPieceFunctions} from './AnimatedPiece';
-import {Spacer} from './Spacer';
-import LinearGradient from 'react-native-linear-gradient';
 
-type NodeProps = {children?: React.ReactNode};
+type SuitProps = {fill?: string; width: number; height: number};
 
 // A rounded rectangle with various built-in animations, appearances, etc
 // Currently assumes there's up to 3 areas: a large name taking the top 3/5ths, and a smaller bottom containing up to 2 suits/names
 export type CardProps = {
   name?: string;
   typed?: boolean;
-  firstSuit?: ReactElement;
+  firstSuit?: ReactElement<SuitProps>;
   description?: string;
-  secondSuit?: ReactElement;
+  secondSuit?: ReactElement<SuitProps>;
   onPress?: () => void;
   firstDetail?: string;
   secondDetail?: string;
@@ -184,7 +175,9 @@ export const Card: FunctionComponent<CardProps> = ({
   // 3. an absolutely positioned, container-size view for the suits in the top corners
   // 4. a normal container for the card's contents
   const lineColor = '#DADADA';
-  const transparent = '#00000000';
+  const sideLine: ViewStyle = {
+    backgroundImage: `linear-gradient(${lineColor}, #00000000)`,
+  };
   const absolute: ViewStyle = {position: 'absolute'};
 
   // Press feedback (scale)
@@ -231,13 +224,11 @@ export const Card: FunctionComponent<CardProps> = ({
         <Animated.View style={{transform: [{scale}]}}>
           <View
             style={[curStyle.container, absolute, {justifyContent: 'center'}]}>
-            <LinearGradient
-              style={[curStyle.verticalSideLine, absolute, {left: 0}]}
-              colors={[lineColor, transparent]}
+            <View
+              style={[curStyle.verticalSideLine, absolute, sideLine, {left: 0}]}
             />
-            <LinearGradient
-              style={[curStyle.verticalSideLine, absolute, {right: 0}]}
-              colors={[lineColor, transparent]}
+            <View
+              style={[curStyle.verticalSideLine, absolute, sideLine, {right: 0}]}
             />
           </View>
           <View style={[curStyle.container, absolute, {alignItems: 'center'}]}>

@@ -1,8 +1,6 @@
 import {Animated, Easing} from 'react-native';
 import React, {
-  FunctionComponent,
   useRef,
-  useEffect,
   useImperativeHandle,
   ForwardRefRenderFunction,
 } from 'react';

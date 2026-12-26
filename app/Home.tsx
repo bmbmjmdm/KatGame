@@ -2,7 +2,6 @@ import React, {FunctionComponent, memo} from 'react';
 import {Flex} from './Components';
 import {QuestionGame} from './Games';
 import {Image, View, StyleSheet} from 'react-native';
-import LinearGradient from 'react-native-linear-gradient';
 import {colors} from './Theme';
 import Border2 from '../assets/border2.png';
 import Border5 from '../assets/border5.png';
@@ -31,10 +30,7 @@ export const Home: FunctionComponent<{}> = memo(() => {
   };
   return (
     <Flex full style={stylesHome.root}>
-      <LinearGradient
-        colors={[colors.backgroundStart, colors.backgroundMid, colors.backgroundEnd]}
-        style={stylesHome.absoluteFill}
-      />
+      <View style={stylesHome.background} />
       <View pointerEvents="none" style={stylesHome.glowContainer}>
         <View style={stylesHome.glow} />
       </View>
@@ -48,7 +44,14 @@ export const Home: FunctionComponent<{}> = memo(() => {
 
 const stylesHome = StyleSheet.create({
   root: {backgroundColor: colors.backgroundEnd},
-  absoluteFill: {position: 'absolute', top: 0, left: 0, right: 0, bottom: 0},
+  background: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundImage: `linear-gradient(${colors.backgroundStart}, ${colors.backgroundMid}, ${colors.backgroundEnd})`,
+  },
   glowContainer: {
     position: 'absolute',
     top: 0,

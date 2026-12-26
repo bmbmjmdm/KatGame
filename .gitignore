@@ -31,6 +31,7 @@ local.properties
 *.iml
 *.hprof
 .cxx/
+.kotlin/
 *.keystore
 !debug.keystore
 
@@ -72,3 +73,6 @@ yarn-error.log
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# release check output
+/build-logs/
